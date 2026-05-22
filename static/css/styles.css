@@ -1,0 +1,108 @@
+/* ==================== ESTILOS GENERALES Y VARIABLES ==================== */
+:root {
+    --caribbean-blue: #00b4d8;
+    --deep-ocean: #03045e;
+    --sand: #f2e8cf;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--deep-ocean);
+    color: white;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+h1, h2, .font-serif {
+    font-family: 'Playfair Display', serif;
+}
+
+/* Glassmorphism Classes */
+.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-dark {
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Custom Animations */
+@keyframes float {
+    0% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+    100% { transform: translateY(0px) rotate(0deg); }
+}
+
+@keyframes bubbleUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    50% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+.animate-float {
+    animation: float 6s ease-in-out infinite;
+}
+
+.bubble {
+    position: fixed;
+    bottom: -50px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 0;
+    animation: bubbleUp linear infinite;
+}
+
+/* Section Transitions */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Parallax Background */
+.hero-parallax {
+    /* ================================================================================= */
+    /* COMENTARIO: LINK DE LA IMAGEN DE FONDO DE PUERTO MORELOS HERO */
+    /* ================================================================================= */
+    background-image: linear-gradient(to bottom, rgba(3, 4, 94, 0.45), #03045e), 
+                      url('https://en-yucatan.com/photos/riviera-maya/puerto-morelos-hero.jpg') !important;
+    /* ================================================================================= */
+    background-attachment: scroll;
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+/* Hover Card Effects */
+.card-hover {
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.card-hover:hover {
+    transform: scale(1.05) translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* Ajuste para submenús desplegables del menú */
+.dropdown-menu {
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+.dropdown-menu.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
